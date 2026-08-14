@@ -1,10 +1,12 @@
+
+
 # Introduction
 
 This repo is for golang concurrency patterns after reading [Concurrency in Go](https://www.oreilly.com/library/view/concurrency-in-go/9781491941294/). I modified some examples for better understanding.
 
 1. Buffered or unbuffered channel both are okay, they don't affect these examples. But for memory efficiency, I prefer unbuffered channel.
 2. Reorder the pattern for easily learning based on my opinion. So there might be some differences between repo and book. 
-3. In each example, it will print `expected 1 goroutine, got goroutine: 1`. That means the program closes all goroutines safely (except main goroutine) to avoid goroutine leaks.
+3. In each example, it prints the number of active goroutines. The goal is to ensure all spawned goroutines exit cleanly (except the main goroutine) to avoid goroutine leaks. Note that some examples use `time.Sleep` to wait for outputs, so the printed count may temporarily differ.
 
 There is an simple introduction [article](https://yu-jack.github.io/2022/10/04/go-concurrency/) written in Chinese. Feel free to read it.
 
@@ -36,4 +38,4 @@ These examples are built with above related concepts.
 
 # References
 
-1. [Concurrency in Go](https://www.oreilly.com/library/view/concurrency-in-go/9781491941294/). 
+1. [Concurrency in Go](https://www.oreilly.com/library/view/concurrency-in-go/9781491941294/).
